@@ -24,18 +24,14 @@ HTML + CSS simples, hébergé sur GitHub Pages. Le formulaire écrit dans le Goo
 1. `samuel@guitarisation.fr` → le mail dédié de l'atelier (dans `index.html` et `mentions-legales.html`).
 2. `URL_APPS_SCRIPT` dans `index.html` (étape 1 ci-dessous).
 
-## Étape 1 : relier le formulaire au Google Sheet
+## Étape 1 : formulaire relié (fait le 2026-12-01)
 
-1. Depuis le compte Google **samuel@guitarisation.fr**, créer un Google Sheet nommé **Élèves** (ou ouvrir celui qui existe).
-2. Menu **Extensions > Apps Script**. Effacer le contenu de `Code.gs`, coller celui de `apps-script/Code.gs`, enregistrer.
-3. Dans la liste des fonctions en haut, choisir **testerInscription** puis **Exécuter**. Google demande des autorisations (Sheets + envoi de mail) : accepter. Résultat attendu : un onglet « Atelier 166 » apparaît avec une ligne « Test », et un mail arrive. Supprimer ensuite la ligne de test.
-4. **Déployer > Nouveau déploiement** → type **Application Web** :
-   - Exécuter en tant que : **Moi**
-   - Qui a accès : **Tout le monde**
-   - Cliquer **Déployer**, copier l'**URL de l'application Web** (elle finit par `/exec`).
-5. Coller cette URL dans `index.html` : `const URL_APPS_SCRIPT = "https://script.google.com/macros/s/.../exec";`
-
-Si le script est modifié plus tard : **Déployer > Gérer les déploiements > Modifier > Nouvelle version**, pour garder la même URL.
+- Google Sheet **« Élèves »** (compte laguitarisation@gmail.com), onglet « Atelier 166 » créé automatiquement :
+  https://docs.google.com/spreadsheets/d/1snWJlo0vnNSY3YUV6SCH1JHjIEfsNZozZpQ0y88txHk/edit
+- Projet Apps Script autonome **« Atelier 166 · Inscriptions »** (même compte), code = `apps-script/Code.gs`.
+  Déployé en application Web (exécuter en tant que : moi ; accès : tout le monde).
+- Notification : mail à samuel@guitarisation.fr, envoyé depuis l'alias samuel@guitarisation.fr.
+- Si le script est modifié : coller le nouveau code, puis **Déployer > Gérer les déploiements > Modifier > Nouvelle version** (l'URL `/exec` reste la même).
 
 ## Étape 2 : en ligne (fait le 2026-11-26)
 
